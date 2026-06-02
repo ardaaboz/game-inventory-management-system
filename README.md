@@ -1,59 +1,49 @@
-## Requirements
+# Game Inventory Management System
 
-### 1. `Item` Class
+A console-based RPG inventory manager written in Java. It models a small game
+world where characters carry items, with support for creating items, managing
+each character's inventory, and trading items between characters.
 
-- **Private fields:**
-    - `name`
-    - `type` (e.g., weapon, armor, potion, etc.)
-    - `rarity`
-    - `value`
-    - `weight`
-- **Constructor** and appropriate **getters/setters**
-- A method to **display item information**
+## What it does
 
----
+A text menu drives the program:
 
-### 2. `Character` Class
+1. View all available items
+2. View all characters
+3. Create a new item at runtime
+4. Add an item to a character's inventory
+5. Remove an item from a character's inventory
+6. Trade an item from one character to another
+7. Exit
 
-- **Private fields:**
-    - `name`
-    - `level`
-    - `ArrayList` of items (inventory)
-    - `maximum carrying capacity`
-- **Constructor** and appropriate **getters/setters**
-- Methods to:
-    - **Add** items to inventory
-    - **Remove** items from inventory
-- A method to **calculate total inventory weight**
-- A method to **display character information** and inventory contents
+The world is seeded with sample items (swords, shields, bows, armor) and
+characters, each with their own inventory and a maximum carrying capacity.
 
----
+## Design
 
-### 3. `GameWorld` Class
+The project is built around four classes, each with a clear responsibility:
 
-- **ArrayLists** to store:
-    - All available items
-    - All characters
-- Methods to:
-    - **Create** new items and characters
-    - **Search** for items by name, type, or rarity
-    - **Equip** items to characters
-    - **Trade** items between characters
-    - **Display**:
-        - All items
-        - All characters
-        - A specific character's inventory
+| Class | Responsibility |
+|-------|----------------|
+| `Item` | Item data: name, type, rarity, value, weight (encapsulated with getters/setters) |
+| `Character` | A character with a name, level, carrying capacity, and an inventory of items; adds, removes, and totals item weight |
+| `GameWorld` | Holds all items and characters; handles creation, lookup, and trading logic |
+| `GameManager` | Entry point; seeds the world and runs the interactive menu loop |
 
----
+## Concepts demonstrated
 
-### 4. `GameManager` Class (with `main` Method)
+- Object-oriented design (encapsulation, single-responsibility classes)
+- Collections (`ArrayList`) for dynamic item and character lists
+- Case-insensitive search by name across items and characters
+- Console input handling and menu-driven control flow with `Scanner`
 
-- Create several **items** of different types and rarities
-- Create a few **characters** with different inventories
-- Implement a **menu system** for the user to:
-    - View all available items
-    - View all characters
-    - Add items to a character's inventory
-    - Remove items from a character's inventory
-    - Trade items between characters
-    - Exit the program
+## Running it
+
+Compile and run from the `src` directory:
+
+```bash
+javac src/*.java -d out
+java -cp out GameManager
+```
+
+Coursework project, Valencia College (Computer Programming and Analysis).
